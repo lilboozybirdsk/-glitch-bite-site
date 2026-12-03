@@ -230,9 +230,10 @@
       <div class="grid" id="poster-grid"></div>
 
       <div class="prices" aria-label="Price list">
-        <div><strong>A4</strong>from Rs 3,500 to Rs 4,000</div>
-        <div><strong>bigger sizes</strong>Rs 5,000 to Rs 5,500</div>
-        <div><strong>customised poster</strong>Rs 6,500</div>
+        <div><strong>A5</strong>Rs 2,000 to Rs 2,500</div>
+        <div><strong>A4 (with frame)</strong>Rs 3,500 to Rs 4,000</div>
+        <div><strong>A3</strong>Rs 5,000 to Rs 5,500</div>
+        <div><strong>A4 (without frame)</strong>Rs 1,000 to Rs 1,500</div>
       </div>
       <p class="note">prices in rupees. ask on instagram if you need a size that isn't listed.</p>
     </div>
@@ -330,8 +331,10 @@
 
   // Price ranges in rupees: [low, high]
   const PRICES = {
+    "A5": [2000, 2500],
     "A4": [3500, 4000],
-    "bigger sizes": [5000, 5500]
+    "A3": [5000, 5500],
+    "A4 without frame": [1000, 1500]
   };
   const fmt = n => "Rs " + n.toLocaleString("en-US");
   const priceText = size => {
@@ -375,8 +378,10 @@
       <div class="row">
         <span class="label">poster ${n}</span>
         <select class="size" aria-label="Size for poster ${n}">
-          <option value="A4">A4</option>
-          <option value="bigger sizes">bigger sizes</option>
+          <option value="A4">A4 (with frame)</option>
+          <option value="A5">A5</option>
+          <option value="A3">A3</option>
+          <option value="A4 without frame">A4 (without frame)</option>
         </select>
       </div>
       <div class="row"><span class="price">${priceText("A4")}</span></div>
@@ -397,6 +402,16 @@
     });
     grid.appendChild(card);
   });
+
+  const customCard = document.createElement("article");
+  customCard.className = "poster custom-product";
+  customCard.innerHTML = `
+    <div class="row"><span class="label">custom poster</span></div>
+    <p class="note">reach out with your requirements on instagram and we will tell you the cost accordingly</p>
+    <div class="actions">
+      <a class="pill ig" href="https://www.instagram.com/glitch_bite_/" target="_blank" rel="noopener">message us on instagram</a>
+    </div>`;
+  grid.appendChild(customCard);
 
   function render() {
     let shown = 0;
